@@ -9,6 +9,7 @@ import com.rookie.commondomain.domain.vo.BasePageVO;
 import com.rookie.service.config.service.ISysDictionaryService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -41,8 +42,9 @@ public class DictionaryController implements DictionaryFeignClient {
      * @param dto
      * @return
      */
+    @GetMapping("/dictionary_type/list")
     @Override
-    public R<BasePageVO<DictionaryTypeVO>> listType(DictionaryTypeListReqDTO dto) {
+    public R<BasePageVO<DictionaryTypeVO>> listType(@RequestBody DictionaryTypeListReqDTO dto) {
         return R.ok(sysDictionaryService.listType(dto));
     }
 
@@ -69,7 +71,7 @@ public class DictionaryController implements DictionaryFeignClient {
      * 查询字典数据
      */
     @Override
-    public R<BasePageVO<DictionaryDataVO>> listData(DictionaryDataListReqDTO dto) {
+    public R<BasePageVO<DictionaryDataVO>> listData(@RequestBody DictionaryDataListReqDTO dto) {
         return R.ok(sysDictionaryService.listData(dto));
     }
     /**
@@ -90,7 +92,7 @@ public class DictionaryController implements DictionaryFeignClient {
      * 查多个字典类型下所有的字典数据
      */
     @Override
-    public Map<String, List<DictionaryDataDTO>> selectDictDataByTypes(List<String> typeKeys) {
+    public Map<String, List<DictionaryDataDTO>> selectDictDataByTypes(@RequestBody List<String> typeKeys) {
         return sysDictionaryService.selectDictDataByTypes(typeKeys);
     }
     /**
@@ -104,7 +106,7 @@ public class DictionaryController implements DictionaryFeignClient {
      * 根据字典数据keys查询字典数据对象
      */
     @Override
-    public List<DictionaryDataDTO> getDicDataByKeys(List<String> dataKeys) {
+    public List<DictionaryDataDTO> getDicDataByKeys(@RequestBody List<String> dataKeys) {
         return sysDictionaryService.getDicDataByKeys(dataKeys);
     }
 }
