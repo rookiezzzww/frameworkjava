@@ -68,7 +68,18 @@
         <dependency>
             <groupId>io.jsonwebtoken</groupId>
             <artifactId>jjwt</artifactId>
-            <version>0.9.1</version>
+        </dependency>
+<!--        JJWT 0.9.1 在签名时还会调用 javax.xml.bind.DatatypeConverter 做 Base64 解码。这个类属于 JAXB，从 JDK 11 起就不再随 JDK 提供-->
+        <dependency>
+            <groupId>javax.xml.bind</groupId>
+            <artifactId>jaxb-api</artifactId>
+            <version>2.3.1</version>
+        </dependency>
+<!--        hutool在提供了一系列的工具类，用于字符串、日期、集合、数组、文件等操作-->
+        <dependency>
+            <groupId>cn.hutool</groupId>
+            <artifactId>hutool-all</artifactId>
+            <version>5.8.25</version>
         </dependency>
     </dependencies>
 </project>

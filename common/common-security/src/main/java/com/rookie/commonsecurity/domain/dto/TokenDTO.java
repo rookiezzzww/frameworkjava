@@ -1,5 +1,6 @@
 package com.rookie.commonsecurity.domain.dto;
 
+import com.rookie.commondomain.domain.vo.TokenVO;
 import lombok.Data;
 /**
  * token信息
@@ -20,10 +21,10 @@ public class TokenDTO {
      * 转换tokenVo
      * @return tokenVo
      */
-//    public TokenVO convertToVo() {
-//        TokenVO tokenVO = new TokenVO();
-//        tokenVO.setAccessToken(this.accessToken);
-//        tokenVO.setExpires(this.expires);
-//        return tokenVO;
-//    }
+    public TokenVO convertToVo() {
+        TokenVO tokenVO = new TokenVO();
+        tokenVO.setAccessToken(this.accessToken);
+        tokenVO.setExpires(this.expires);
+        return tokenVO;
+    }
 }

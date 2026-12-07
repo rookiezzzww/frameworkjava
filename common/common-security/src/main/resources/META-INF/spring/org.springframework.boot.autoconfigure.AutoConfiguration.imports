@@ -1,1 +1,2 @@
 com.rookie.commonsecurity.config.SecurityAutoConfiguration
+com.rookie.commonsecurity.service.TokenService
