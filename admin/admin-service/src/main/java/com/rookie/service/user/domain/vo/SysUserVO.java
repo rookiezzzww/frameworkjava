@@ -9,7 +9,7 @@ import java.io.Serializable;
  * B端用户查询VO
  */
 @Data
-public class SysUserVo implements Serializable {
+public class SysUserVO implements Serializable {
 
     /**
      * 用户ID

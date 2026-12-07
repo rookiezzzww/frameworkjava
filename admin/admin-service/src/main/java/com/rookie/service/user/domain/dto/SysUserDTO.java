@@ -1,7 +1,7 @@
 package com.rookie.service.user.domain.dto;
 
 
-import com.rookie.service.user.domain.vo.SysUserVo;
+import com.rookie.service.user.domain.vo.SysUserVO;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 import org.apache.commons.lang3.StringUtils;
@@ -67,8 +67,8 @@ public class SysUserDTO {
      * DTO转换VO
      * @return B端用户VO
      */
-    public SysUserVo convertToVO() {
-        SysUserVo sysUserVo = new SysUserVo();
+    public SysUserVO convertToVO() {
+        SysUserVO sysUserVo = new SysUserVO();
         sysUserVo.setUserId(this.userId);
         sysUserVo.setIdentity(this.identity);
         sysUserVo.setPhoneNumber(this.phoneNumber);

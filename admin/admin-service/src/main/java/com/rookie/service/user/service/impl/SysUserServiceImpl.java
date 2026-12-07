@@ -11,12 +11,16 @@ import com.rookie.commonsecurity.service.TokenService;
 import com.rookie.service.config.service.ISysDictionaryService;
 import com.rookie.service.user.domain.dto.PasswordLoginDTO;
 import com.rookie.service.user.domain.dto.SysUserDTO;
+import com.rookie.service.user.domain.dto.SysUserListReqDTO;
 import com.rookie.service.user.entity.SysUser;
 import com.rookie.service.user.mapper.SysUserMapper;
 import com.rookie.service.user.service.ISysUserService;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class SysUserServiceImpl implements ISysUserService {
@@ -120,5 +124,36 @@ public class SysUserServiceImpl implements ISysUserService {
             tokenService.delLoginUser(sysUserDTO.getUserId(), "sys");
         }
         return sysUser.getId();
+    }
+
+    /**
+     * 查询B端用户
+     * @param sysUserListReqDTO 用户查询DTO
+     * @return B用户列表
+     */
+    @Override
+    public List<SysUserDTO> getUserList(SysUserListReqDTO sysUserListReqDTO) {
+        // 1 先构建查询对象
+        SysUser searchSysUser = new SysUser();
+        searchSysUser.setId(sysUserListReqDTO.getUserId());
+        searchSysUser.setStatus(sysUserListReqDTO.getStatus());
+        searchSysUser.setPhoneNumber(AESUtil.encryptHex(sysUserListReqDTO.getPhoneNumber()));
+
+        // 2 执行查询SQL
+        List<SysUser> sysUserList = sysUserMapper.selectList(searchSysUser);
+
+        // 3 对查询结果封装转换
+        return sysUserList.stream()
+                .map(sysUser -> {
+                    SysUserDTO sysUserDTO = new SysUserDTO();
+                    sysUserDTO.setUserId(sysUser.getId());
+                    sysUserDTO.setPhoneNumber(AESUtil.decryptHex(sysUser.getPhoneNumber()));
+                    sysUserDTO.setNickName(sysUser.getNickName());
+                    sysUserDTO.setIdentity(sysUser.getIdentity());
+                    sysUserDTO.setStatus(sysUser.getStatus());
+                    sysUserDTO.setRemark(sysUser.getRemark());
+                    return sysUserDTO;
+                })
+                .collect(Collectors.toList());
     }
 }
