@@ -6,14 +6,12 @@ import com.rookie.commonsecurity.domain.dto.TokenDTO;
 import com.rookie.service.user.domain.dto.PasswordLoginDTO;
 import com.rookie.service.user.domain.dto.SysUserDTO;
 import com.rookie.service.user.domain.dto.SysUserListReqDTO;
+import com.rookie.service.user.domain.vo.SysUserLoginVO;
 import com.rookie.service.user.domain.vo.SysUserVO;
 import com.rookie.service.user.service.ISysUserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -60,5 +58,14 @@ public class SysUserController {
         return R.ok(sysUserDTOS.stream()
                 .map(SysUserDTO::convertToVO)
                 .collect(Collectors.toList()));
+    }
+
+    /**
+     * 获取当前登录用户信息
+     * @return
+     */
+    @GetMapping("/login_info/get")
+    public R<SysUserLoginVO> getLoginUser() {
+        return R.ok(sysUserService.getLoginUser().convertToVO());
     }
 }

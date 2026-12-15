@@ -3,7 +3,7 @@ package com.rookie.commondomain.domain.vo;
 import lombok.Data;
 
 /**
- * 登录响应VO
+ * 登录响应VO，存放token信息
  */
 @Data
 public class TokenVO {
